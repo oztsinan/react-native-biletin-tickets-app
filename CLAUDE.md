@@ -46,6 +46,20 @@ building a ticketing product in SwiftUI.
   can never buy the same seat; this is the core correctness rule of the app.
 - Localization via String Catalogs: English and Turkish.
 
+## Reusable packages (BiletinKit)
+
+biletin is the foundation for future apps. The rewrite is split into standalone,
+MIT-licensed Swift packages; biletin is their sample app, and other apps (mine and
+anyone's) depend on them through Swift Package Manager:
+
+- **AuthKit**: Sign in with Apple, email auth and session handling behind a
+  backend-agnostic `AuthProvider` API (Firebase first, custom backends pluggable).
+- **SeatMapKit**: accessible, zoomable seat map view and seat-selection model.
+- **TicketKit**: QR ticket views and Apple Wallet pass generation.
+
+Rules: packages never import the app, have no app-specific strings, ship DocC
+documentation and their own tests, and follow semantic versioning.
+
 ## Roadmap
 
 1. Scaffold the Xcode project under `ios/` (SwiftUI app + Swift Package for the
@@ -60,7 +74,10 @@ building a ticketing product in SwiftUI.
 8. Repo hygiene: replace trial-licensed fonts (`Cinematografica-*-trial`) and
    third-party event images with properly licensed assets; English README with
    setup steps and architecture notes; `CONTRIBUTING.md` and good-first-issues.
-9. After parity, move the React Native app to `legacy/react-native/`.
+9. Extract AuthKit, SeatMapKit and TicketKit into their own repositories with
+   tagged releases, DocC docs and sample usage; biletin consumes the released
+   versions.
+10. After parity, move the React Native app to `legacy/react-native/`.
 
 ## Conventions
 
